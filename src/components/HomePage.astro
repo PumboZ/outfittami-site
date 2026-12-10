@@ -1,0 +1,103 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PhoneMockup from './PhoneMockup.astro';
+import { home as homeCopy, playStoreUrl, type Locale } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = homeCopy[locale];
+
+const icons: Record<string, string> = {
+  camera: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6l1.5-2h5L16 6"/>',
+  sparkle:
+    '<path d="M12 3l2.2 5.3 5.8.5-4.4 3.8 1.3 5.7L12 15.9 7.1 18.3l1.3-5.7L4 8.8l5.8-.5L12 3Z"/>',
+  shield:
+    '<path d="M12 3l7 3v6c0 4.4-3 7.5-7 9-4-1.5-7-4.6-7-9V6l7-3Z"/><path d="M9.5 12l1.8 1.8L15 10"/>',
+};
+---
+
+<Layout locale={locale}>
+  <header class="wrap hero">
+    <div>
+      <span class="eyebrow">{t.eyebrow}</span>
+      <h1>{t.title} <em>{t.titleEm}</em></h1>
+      <p>{t.intro}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={playStoreUrl} target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+            ><path
+              d="M3 20.5V3.5c0-.7.7-1.1 1.3-.8l16 8.5c.6.3.6 1.2 0 1.5l-16 8.5c-.6.3-1.3-.1-1.3-.7Z"
+            /></svg
+          >
+          {t.play}
+        </a>
+        <a class="btn btn-ghost" href="#features">{t.secondary}</a>
+      </div>
+      <div class="meta">
+        {
+          t.stats.map((s) => (
+            <div>
+              <b>{s.value}</b>
+              {s.label}
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <PhoneMockup locale={locale} />
+  </header>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">{t.featuresEyebrow}</span>
+          <h2>{t.featuresTitle}</h2>
+        </div>
+        <p>{t.featuresIntro}</p>
+      </div>
+      <div class="cards">
+        {
+          t.features.map((f) => (
+            <div class="card">
+              <span class="num">{f.n}</span>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
+              <svg
+                class="icon"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                aria-hidden="true"
+                set:html={icons[f.icon]}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="get">
+    <div class="wrap">
+      <h2>{t.ctaTitle}</h2>
+      <p>{t.ctaBody}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={playStoreUrl} target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
+            ><path
+              d="M3 20.5V3.5c0-.7.7-1.1 1.3-.8l16 8.5c.6.3.6 1.2 0 1.5l-16 8.5c-.6.3-1.3-.1-1.3-.7Z"
+            /></svg
+          >
+          {t.ctaButton}
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

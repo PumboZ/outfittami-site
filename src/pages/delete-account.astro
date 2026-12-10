@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import DeleteAccount from '../components/DeleteAccount.astro';
+import { deletion } from '../i18n/content';
+
+const t = deletion.en;
+---
+
+<Layout locale="en" title={t.title} path="delete-account">
+  <DeleteAccount
+    title={t.title}
+    intro={t.intro}
+    appTitle={t.appTitle}
+    appSteps={t.appSteps}
+    webTitle={t.webTitle}
+    webBody={t.webBody}
+    dataTitle={t.dataTitle}
+    data={t.data}
+    retainTitle={t.retainTitle}
+    retain={t.retain}
+    contact={t.contact}
+    back={t.back}
+    backHref="/"
+  />
+</Layout>

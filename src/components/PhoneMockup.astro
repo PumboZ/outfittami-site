@@ -1,0 +1,144 @@
+---
+import Garment from './Garment.astro';
+import { outfits, phone, type Locale } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const p = phone[locale];
+const o = outfits[locale];
+
+type GarmentProps = {
+  kind: 'sweater' | 'pants' | 'shoe';
+  body: string;
+  accent: string;
+  tile: string;
+};
+
+const groups: { index: number; items: GarmentProps[] }[] = [
+  {
+    index: 0,
+    items: [
+      { kind: 'sweater', body: '#f2b83f', accent: '#e2572b', tile: '#f7e3b4' },
+      { kind: 'sweater', body: '#4fa36b', accent: '#2f7a4f', tile: '#d9ecd9' },
+      { kind: 'sweater', body: '#4f7fc4', accent: '#2f5a91', tile: '#dbe6f6' },
+    ],
+  },
+  {
+    index: 1,
+    items: [
+      { kind: 'pants', body: '#4f7fc4', accent: '#2c4a75', tile: '#dbe7f5' },
+      { kind: 'pants', body: '#4a4a52', accent: '#2b2b31', tile: '#e4e2ea' },
+      { kind: 'pants', body: '#7fa3cf', accent: '#4f7fc4', tile: '#e5eef9' },
+    ],
+  },
+  {
+    index: 2,
+    items: [
+      { kind: 'shoe', body: '#4f7fc4', accent: '#f2b83f', tile: '#dde9f8' },
+      { kind: 'shoe', body: '#e2572b', accent: '#f3eee5', tile: '#f9ded2' },
+    ],
+  },
+];
+
+const looks = [
+  {
+    ...o.looks[0],
+    items: [
+      { kind: 'sweater', body: '#f2b83f', accent: '#e2572b', tile: '#f7e3b4' },
+      { kind: 'pants', body: '#4f7fc4', accent: '#2c4a75', tile: '#dbe7f5' },
+      { kind: 'shoe', body: '#e2572b', accent: '#f3eee5', tile: '#f9ded2' },
+    ] as GarmentProps[],
+  },
+  {
+    ...o.looks[1],
+    items: [
+      { kind: 'sweater', body: '#4f7fc4', accent: '#2f5a91', tile: '#dbe6f6' },
+      { kind: 'pants', body: '#4a4a52', accent: '#2b2b31', tile: '#e4e2ea' },
+      { kind: 'shoe', body: '#4f7fc4', accent: '#f2b83f', tile: '#dde9f8' },
+    ] as GarmentProps[],
+  },
+  {
+    ...o.looks[2],
+    items: [
+      { kind: 'sweater', body: '#4fa36b', accent: '#2f7a4f', tile: '#d9ecd9' },
+      { kind: 'pants', body: '#4a4a52', accent: '#2b2b31', tile: '#e4e2ea' },
+      { kind: 'shoe', body: '#4f7fc4', accent: '#f2b83f', tile: '#dde9f8' },
+    ] as GarmentProps[],
+  },
+];
+---
+
+<div class="phone-stage">
+  <div class="glow"></div>
+
+  <div class="phone back" aria-hidden="true">
+    <div class="screen outfit-screen">
+      <h4 class="app-title">{o.title}</h4>
+
+      <div class="pills">
+        {o.tabs.map((tab, i) => (
+          <span class:list={['pill', { on: i === 0 }]}>{tab}</span>
+        ))}
+      </div>
+
+      <div class="outfit-list">
+        {looks.map((look) => (
+          <div class="outfit-card">
+            <div class="outfit-head">
+              <h5>{look.name}</h5>
+              <span class="aff">{look.affinity}</span>
+            </div>
+            <div class="outfit-items">
+              {look.items.map((item) => (
+                <div class="outfit-item" style={`--tile:${item.tile}`}>
+                  <Garment kind={item.kind} body={item.body} accent={item.accent} />
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <button class="gen-btn" tabindex="-1">
+        {o.generate}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l2 4.8 4.8 2-4.8 2-2 4.8-2-4.8-4.8-2 4.8-2L12 3Z" /></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="phone main" aria-hidden="true">
+    <div class="screen">
+      <h4 class="app-title">{p.title}</h4>
+
+      <div class="pills">
+        {p.tabs.map((tab, i) => (
+          <span class:list={['pill', { on: i === 0 }]}>{tab}</span>
+        ))}
+      </div>
+
+      {groups.map((group) => {
+        const cat = p.categories[group.index];
+        return (
+          <>
+            <div class="cat">
+              <h2>{cat.name}</h2>
+            </div>
+            <div class="items">
+              {group.items.map((item) => (
+                <div class="item" style={`--tile:${item.tile}`}>
+                  <Garment kind={item.kind} body={item.body} accent={item.accent} />
+                </div>
+              ))}
+            </div>
+          </>
+        );
+      })}
+
+      <button class="fab" aria-label={p.add} tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+      </button>
+    </div>
+  </div>
+</div>

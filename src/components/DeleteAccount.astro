@@ -1,0 +1,63 @@
+---
+interface Props {
+  title: string;
+  intro: string;
+  appTitle: string;
+  appSteps: string[];
+  webTitle: string;
+  webBody: string;
+  dataTitle: string;
+  data: string[];
+  retainTitle: string;
+  retain: string[];
+  contact: string;
+  back: string;
+  backHref: string;
+}
+const props = Astro.props;
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const withLinks = (s: string) =>
+  escapeHtml(s).replaceAll(
+    'support@outfittami.com',
+    '<a class="inline" href="mailto:support@outfittami.com">support@outfittami.com</a>'
+  );
+---
+
+<div class="delete-page">
+  <a class="legal-back" href={props.backHref}>
+    <span aria-hidden="true">←</span>
+    {props.back}
+  </a>
+  <h1>{props.title}</h1>
+  <p class="intro" set:html={withLinks(props.intro)} />
+
+  <div class="delete-card">
+    <h2>{props.appTitle}</h2>
+    <ol class="steps">
+      {props.appSteps.map((step) => <li set:html={withLinks(step)} />)}
+    </ol>
+  </div>
+
+  <div class="delete-card">
+    <h2>{props.webTitle}</h2>
+    <p set:html={withLinks(props.webBody)} />
+  </div>
+
+  <div class="delete-card">
+    <h2>{props.dataTitle}</h2>
+    <ul>
+      {props.data.map((item) => <li set:html={withLinks(item)} />)}
+    </ul>
+  </div>
+
+  <div class="delete-card">
+    <h2>{props.retainTitle}</h2>
+    <ul>
+      {props.retain.map((item) => <li set:html={withLinks(item)} />)}
+    </ul>
+  </div>
+
+  <p class="contact" set:html={withLinks(props.contact)} />
+</div>

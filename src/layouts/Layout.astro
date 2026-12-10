@@ -1,0 +1,66 @@
+---
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { meta, type Locale } from '../i18n/content';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  title?: string;
+  description?: string;
+  /** Path of the current page without locale prefix, e.g. "privacy". Empty for home. */
+  path?: string;
+}
+
+const { locale, title, description, path = '' } = Astro.props;
+const m = meta[locale];
+const pageTitle = title ? `${title} — Outfittami` : m.title;
+
+const enPath = path ? `/${path}/` : '/';
+const itPath = path ? `/it/${path}/` : '/it/';
+
+const canonical = new URL(locale === 'en' ? enPath : itPath, 'https://outfittami.com').href;
+
+const enHref = new URL(enPath, 'https://outfittami.com').href;
+const itHref = new URL(itPath, 'https://outfittami.com').href;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description ?? m.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="it" href={itHref} />
+    <link rel="alternate" hreflang="x-default" href={enHref} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Outfittami" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description ?? m.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale === 'it' ? 'it_IT' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <meta name="theme-color" content="#0a0a0a" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <Nav locale={locale} path={path} />
+    <main>
+      <slot />
+    </main>
+    <Footer locale={locale} />
+  </body>
+</html>

@@ -1,0 +1,47 @@
+---
+import type { LegalDoc, Locale } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+  doc: LegalDoc;
+  backHref: string;
+  backLabel: string;
+}
+const { doc, backHref, backLabel } = Astro.props;
+
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const withLinks = (s: string) =>
+  escapeHtml(s).replaceAll(
+    'support@outfittami.com',
+    '<a class="inline" href="mailto:support@outfittami.com">support@outfittami.com</a>'
+  );
+---
+
+<article class="legal">
+  <a class="legal-back" href={backHref}>
+    <span aria-hidden="true">←</span>
+    {backLabel}
+  </a>
+  <h1>{doc.title}</h1>
+  <p class="updated">{doc.updated}</p>
+  <p class="intro" set:html={withLinks(doc.intro)} />
+
+  {
+    doc.sections.map((section) => (
+      <section class="legal-section">
+        <h2>{section.title}</h2>
+        {section.body.map((p) => (
+          <p set:html={withLinks(p)} />
+        ))}
+        {section.bullets && (
+          <ul>
+            {section.bullets.map((b) => (
+              <li set:html={withLinks(b)} />
+            ))}
+          </ul>
+        )}
+      </section>
+    ))
+  }
+</article>

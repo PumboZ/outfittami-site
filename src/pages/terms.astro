@@ -1,0 +1,9 @@
+---
+import Layout from '../layouts/Layout.astro';
+import LegalPage from '../components/LegalPage.astro';
+import { terms } from '../i18n/content';
+---
+
+<Layout locale="en" title={terms.en.title} path="terms">
+  <LegalPage locale="en" doc={terms.en} backHref="/" backLabel="Back to home" />
+</Layout>

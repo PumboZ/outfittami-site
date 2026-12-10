@@ -1,0 +1,9 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import LegalPage from '../../components/LegalPage.astro';
+import { privacy } from '../../i18n/content';
+---
+
+<Layout locale="it" title={privacy.it.title} path="privacy">
+  <LegalPage locale="it" doc={privacy.it} backHref="/it/" backLabel="Torna alla home" />
+</Layout>

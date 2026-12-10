@@ -1,0 +1,36 @@
+---
+type Kind = 'sweater' | 'pants' | 'shoe';
+interface Props {
+  kind: Kind;
+  body: string;
+  accent: string;
+}
+const { kind, body, accent } = Astro.props;
+---
+<svg viewBox="0 0 100 100" fill="none" style={`--body:${body};--accent:${accent}`} aria-hidden="true">
+  {kind === 'sweater' && (
+    <g>
+      <rect x="40" y="14" width="20" height="12" rx="5" fill="var(--accent)" stroke="#2a1712" stroke-width="4" />
+      <path d="M34 24 L22 29 L14 49 L24 55 L30 46 L30 80 C42 85 58 85 70 80 L70 46 L76 55 L86 49 L78 29 L66 24 C60 31 40 31 34 24 Z" fill="var(--body)" stroke="#2a1712" stroke-width="4" stroke-linejoin="round" />
+      <path d="M28 58 L39 49 L50 58 L61 49 L72 58" fill="none" stroke="#2a1712" stroke-width="13" stroke-linejoin="round" stroke-linecap="round" />
+      <path d="M28 58 L39 49 L50 58 L61 49 L72 58" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" />
+      <rect x="30" y="78" width="40" height="8" rx="4" fill="var(--accent)" stroke="#2a1712" stroke-width="4" />
+    </g>
+  )}
+  {kind === 'pants' && (
+    <g>
+      <path d="M31 18 H69 L67 84 H55 L50 52 L45 84 H33 Z" fill="var(--body)" stroke="#2a1712" stroke-width="4" stroke-linejoin="round" />
+      <rect x="29" y="14" width="42" height="10" rx="5" fill="var(--accent)" stroke="#2a1712" stroke-width="4" />
+      <path d="M50 26 V52" stroke="#2a1712" stroke-width="3" stroke-linecap="round" />
+      <path d="M38 30 Q38 39 34 43" stroke="#2a1712" stroke-width="3" stroke-linecap="round" />
+      <path d="M62 30 Q62 39 66 43" stroke="#2a1712" stroke-width="3" stroke-linecap="round" />
+    </g>
+  )}
+  {kind === 'shoe' && (
+    <g>
+      <path d="M12 70 C12 58 20 54 28 54 H44 C49 54 53 56 56 59 L67 68 L82 70 C87 71 88 75 86 79 C85 82 82 83 78 83 H18 C14 83 12 79 12 75 Z" fill="var(--body)" stroke="#2a1712" stroke-width="4" stroke-linejoin="round" />
+      <path d="M15 78 H85" stroke="#2a1712" stroke-width="3" stroke-linecap="round" />
+      <path d="M32 60 L40 64 M34 66 L42 70 M36 72 L44 76" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" />
+    </g>
+  )}
+</svg>

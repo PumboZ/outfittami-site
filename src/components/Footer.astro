@@ -1,0 +1,23 @@
+---
+import { footer as footerCopy, supportEmail, type Locale } from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = footerCopy[locale];
+
+const privacyHref = locale === 'it' ? '/it/privacy/' : '/privacy/';
+const termsHref = locale === 'it' ? '/it/terms/' : '/terms/';
+const deleteHref = locale === 'it' ? '/it/delete-account/' : '/delete-account/';
+---
+<footer class="site-footer">
+  <div class="wrap foot">
+    <div>{t.rights} · <a href={`mailto:${supportEmail}`}>{supportEmail}</a></div>
+    <div class="foot-links">
+      <a href={privacyHref}>{t.privacy}</a>
+      <a href={termsHref}>{t.terms}</a>
+      <a href={deleteHref}>{t.delete}</a>
+    </div>
+  </div>
+</footer>

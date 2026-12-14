@@ -47,5 +47,8 @@ on Cloudflare Pages.
   mailbox (the policy and deletion page point there).
 - Set the Play Console privacy-policy URL to `https://outfittami.com/privacy/`
   and the account-deletion URL to `https://outfittami.com/delete-account/`.
-- Open Graph images are not yet included; `<meta>` tags currently rely on the
-  page title and description.
+- `src/i18n/content.ts` currently points the store buttons at the closed-testing
+  opt-in URL (`https://play.google.com/apps/testing/com.pumboz.catalog`), and the
+  homepage says the Android app is in closed beta. Once the production release is
+  live, switch `playStoreUrl` to `productionPlayStoreUrl` and restore the
+  “Get it on Google Play” / “available now” copy.

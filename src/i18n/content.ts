@@ -16,8 +16,8 @@ export const meta = {
 };
 
 export const nav = {
-  en: { features: 'Features', privacy: 'Privacy', terms: 'Terms', get: 'Get the app', switch: 'Italiano', switchLabel: 'Passa all’italiano' },
-  it: { features: 'Funzioni', privacy: 'Privacy', terms: 'Termini', get: 'Scarica l’app', switch: 'English', switchLabel: 'Switch to English' },
+  en: { features: 'Features', privacy: 'Privacy', terms: 'Terms', get: 'Get the beta', switch: 'Italiano', switchLabel: 'Passa all’italiano' },
+  it: { features: 'Funzioni', privacy: 'Privacy', terms: 'Termini', get: 'Prova la beta', switch: 'English', switchLabel: 'Switch to English' },
 };
 
 export const footer = {
@@ -25,22 +25,30 @@ export const footer = {
   it: { rights: '© 2026 Outfittami', privacy: 'Privacy', terms: 'Termini', delete: 'Elimina account' },
 };
 
-export const playStoreUrl = 'https://play.google.com/store/apps/details?id=com.pumboz.catalog';
+const packageName = 'com.pumboz.catalog';
+
+/**
+ * While the app is in closed testing, its Play Store listing is not public.
+ * This opt-in URL is what invited testers use to join the beta. Once the
+ * production release is live, switch this to `productionPlayStoreUrl`.
+ */
+export const playStoreUrl = `https://play.google.com/apps/testing/${packageName}`;
+export const productionPlayStoreUrl = `https://play.google.com/store/apps/details?id=${packageName}`;
 export const supportEmail = 'support@outfittami.com';
 
 export const home = {
   en: {
     eyebrow: 'Your closet, reimagined',
-    title: 'Dress like you',
-    titleEm: 'mean it.',
+    title: 'Your personal',
+    titleEm: 'stylist.',
     intro:
       'Outfittami turns the clothes you already own into outfits that feel new. Snap a photo, let it organize your closet, and get suggestions made for your style.',
-    play: 'Get it on Google Play',
+    play: 'Join the Android beta',
     secondary: 'See how it works',
     stats: [
       { value: 'Private', label: 'by default' },
       { value: 'Free', label: 'to start' },
-      { value: 'Android', label: 'available now' },
+      { value: 'Android', label: 'in closed beta' },
     ],
     featuresEyebrow: 'What it does',
     featuresTitle: 'A wardrobe that thinks with you.',
@@ -67,21 +75,21 @@ export const home = {
       },
     ],
     ctaTitle: 'Your next favourite outfit is already in your closet.',
-    ctaBody: 'Download Outfittami and start wearing what you own.',
-    ctaButton: 'Get it on Google Play',
+    ctaBody: 'Join the closed beta and start wearing what you own.',
+    ctaButton: 'Join the Android beta',
   },
   it: {
     eyebrow: 'Il tuo guardaroba, ripensato',
-    title: 'Vestiti con',
-    titleEm: 'intenzione.',
+    title: 'Il tuo stilista',
+    titleEm: 'personale.',
     intro:
       'Outfittami trasforma i vestiti che già possiedi in outfit che sembrano nuovi. Fotografa un capo, lascia che organizzi il guardaroba e ricevi suggerimenti su misura per il tuo stile.',
-    play: 'Scarica su Google Play',
+    play: 'Partecipa alla beta Android',
     secondary: 'Scopri come funziona',
     stats: [
       { value: 'Privato', label: 'per impostazione predefinita' },
       { value: 'Gratis', label: 'per iniziare' },
-      { value: 'Android', label: 'disponibile ora' },
+      { value: 'Android', label: 'in beta chiusa' },
     ],
     featuresEyebrow: 'Cosa fa',
     featuresTitle: 'Un guardaroba che ragiona con te.',
@@ -108,8 +116,8 @@ export const home = {
       },
     ],
     ctaTitle: 'Il tuo prossimo outfit preferito è già nel tuo guardaroba.',
-    ctaBody: 'Scarica Outfittami e inizia a indossare ciò che possiedi.',
-    ctaButton: 'Scarica su Google Play',
+    ctaBody: 'Partecipa alla beta chiusa e inizia a indossare ciò che possiedi.',
+    ctaButton: 'Partecipa alla beta Android',
   },
 };
 
@@ -404,7 +412,6 @@ export const terms: Record<Locale, LegalDoc> = {
         title: 'Subscriptions and purchases',
         body: [
           'Some features may require a paid subscription. Subscriptions are sold and billed through Google Play and renew automatically unless you cancel at least 24 hours before the end of the current period. You manage and cancel subscriptions in Google Play. Prices, taxes and refunds are handled under Google Play’s terms. One-off or consumable purchases may be subject to separate terms shown at checkout.',
-          'Paid features are not currently offered. This section applies if and when they are introduced.',
         ],
       },
       {
@@ -493,7 +500,6 @@ export const terms: Record<Locale, LegalDoc> = {
         title: 'Abbonamenti e acquisti',
         body: [
           'Alcune funzionalità possono richiedere un abbonamento a pagamento. Gli abbonamenti sono venduti e fatturati tramite Google Play e si rinnovano automaticamente salvo disdetta almeno 24 ore prima della fine del periodo in corso. Gestisci e annulli gli abbonamenti in Google Play. Prezzi, imposte e rimborsi sono gestiti secondo i termini di Google Play. Gli acquisti una tantum o di beni di consumo possono essere soggetti a termini separati mostrati al momento dell’acquisto.',
-          'Al momento non sono offerte funzionalità a pagamento. Questa sezione si applica se e quando saranno introdotte.',
         ],
       },
       {

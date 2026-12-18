@@ -6,7 +6,7 @@ export const meta = {
   en: {
     title: 'Outfittami — your closet, reimagined',
     description:
-      'Outfittami turns the clothes you already own into outfits that feel new. Photograph your closet, organize it automatically, and get outfit ideas made for your style.',
+      'Outfittami turns the clothes you already own into outfits that feel new. Photograph your closet, organise it automatically, and get outfit ideas made for your style.',
   },
   it: {
     title: 'Outfittami — il tuo guardaroba, ripensato',
@@ -16,8 +16,13 @@ export const meta = {
 };
 
 export const nav = {
-  en: { features: 'Features', privacy: 'Privacy', terms: 'Terms', get: 'Get the beta', switch: 'Italiano', switchLabel: 'Passa all’italiano' },
-  it: { features: 'Funzioni', privacy: 'Privacy', terms: 'Termini', get: 'Prova la beta', switch: 'English', switchLabel: 'Switch to English' },
+  en: { features: 'Features', privacy: 'Privacy', terms: 'Terms', get: 'Get the beta', switch: 'Italiano', switchLabel: 'Switch to Italian' },
+  it: { features: 'Funzioni', privacy: 'Privacy', terms: 'Termini', get: 'Prova la beta', switch: 'English', switchLabel: 'Passa all’italiano' },
+};
+
+export const a11y = {
+  en: { skipToContent: 'Skip to content' },
+  it: { skipToContent: 'Vai al contenuto' },
 };
 
 export const footer = {
@@ -42,7 +47,7 @@ export const home = {
     title: 'Your personal',
     titleEm: 'stylist.',
     intro:
-      'Outfittami turns the clothes you already own into outfits that feel new. Snap a photo, let it organize your closet, and get suggestions made for your style.',
+      'Outfittami turns the clothes you already own into outfits that feel new. Snap a photo, let it organise your closet, and get suggestions made for your style.',
     play: 'Join the Android beta',
     secondary: 'See how it works',
     stats: [
@@ -53,7 +58,7 @@ export const home = {
     featuresEyebrow: 'What it does',
     featuresTitle: 'A wardrobe that thinks with you.',
     featuresIntro:
-      'No spreadsheets, no guessing. Just your clothes, beautifully organized and ready to wear.',
+      'No spreadsheets, no guessing. Just your clothes, beautifully organised and ready to wear.',
     features: [
       {
         n: '01',
@@ -182,7 +187,7 @@ export const privacy: Record<Locale, LegalDoc> = {
       {
         title: 'Who we are',
         body: [
-          'Outfittami is an independent app that helps you organize your wardrobe and generate outfit suggestions. In this policy, “Outfittami”, “we” and “us” refer to the operator of the app. You can contact us at support@outfittami.com.',
+          'Outfittami is an independent app that helps you organise your wardrobe and generate outfit suggestions. In this policy, “Outfittami”, “we” and “us” refer to the operator of the app. You can contact us at support@outfittami.com.',
           'This policy applies to the Outfittami app for Android and to this website.',
         ],
       },
@@ -234,7 +239,7 @@ export const privacy: Record<Locale, LegalDoc> = {
       {
         title: 'Storage, security and retention',
         body: [
-          'Your account data and the photos you sync are stored on our servers. We protect data in transit with HTTPS and use reasonable technical and organizational measures to keep it secure. No method of transmission or storage is completely secure.',
+          'Your account data and the photos you sync are stored on our servers. We protect data in transit with HTTPS and use reasonable technical and organisational measures to keep it secure. No method of transmission or storage is completely secure.',
           'We keep your information while your account is active. When you delete your account, we delete or anonymize the associated data, except where we must keep records for legal, tax or fraud-prevention reasons. Backups may take a short period to expire.',
         ],
       },

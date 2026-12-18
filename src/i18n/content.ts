@@ -4,12 +4,12 @@ export const locales = ['en', 'it'] as const;
 
 export const meta = {
   en: {
-    title: 'Outfittami — your closet, reimagined',
+    title: 'Outfittami — outfit ideas from the clothes you own',
     description:
       'Outfittami turns the clothes you already own into outfits that feel new. Photograph your closet, organise it automatically, and get outfit ideas made for your style.',
   },
   it: {
-    title: 'Outfittami — il tuo guardaroba, ripensato',
+    title: 'Outfittami — idee outfit dai vestiti che già possiedi',
     description:
       'Outfittami trasforma i vestiti che già possiedi in outfit che sembrano nuovi. Fotografa il guardaroba, ordinalo automaticamente e ricevi idee su misura per il tuo stile.',
   },
@@ -43,7 +43,7 @@ export const supportEmail = 'support@outfittami.com';
 
 export const home = {
   en: {
-    eyebrow: 'Your closet, reimagined',
+    eyebrow: 'From closet to outfit',
     title: 'Your personal',
     titleEm: 'stylist.',
     intro:
@@ -58,7 +58,7 @@ export const home = {
     featuresEyebrow: 'What it does',
     featuresTitle: 'A wardrobe that thinks with you.',
     featuresIntro:
-      'No spreadsheets, no guessing. Just your clothes, beautifully organised and ready to wear.',
+      'Snap each piece once. Outfittami sorts your closet for you, then builds outfits from what you already own.',
     features: [
       {
         n: '01',
@@ -84,7 +84,7 @@ export const home = {
     ctaButton: 'Join the Android beta',
   },
   it: {
-    eyebrow: 'Il tuo guardaroba, ripensato',
+    eyebrow: 'Dal guardaroba all’outfit',
     title: 'Il tuo stilista',
     titleEm: 'personale.',
     intro:
@@ -99,7 +99,7 @@ export const home = {
     featuresEyebrow: 'Cosa fa',
     featuresTitle: 'Un guardaroba che ragiona con te.',
     featuresIntro:
-      'Niente fogli di calcolo, niente tentativi. Solo i tuoi vestiti, organizzati e pronti da indossare.',
+      'Fotografa ogni capo una volta. Outfittami ordina il tuo guardaroba e crea outfit con quello che hai già.',
     features: [
       {
         n: '01',

@@ -27,7 +27,9 @@ const otherHref = locale === 'en'
       <a href={termsHref}>{t.terms}</a>
     </div>
     <div class="nav-actions">
-      <a class="lang-switch" href={otherHref} aria-label={t.switchLabel}>{t.switch}</a>
+      <a class="lang-switch" href={otherHref} aria-label={t.switchLabel}>
+        <span lang={locale === 'en' ? 'it' : 'en'}>{t.switch}</span>
+      </a>
       <a class="btn btn-ghost" href={`${homeHref}#get`}>{t.get}</a>
     </div>
   </div>

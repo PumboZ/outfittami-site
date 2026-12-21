@@ -1,12 +1,15 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import PhoneMockup from './PhoneMockup.astro';
+import HeroV2 from './HeroV2.astro';
 import { home as homeCopy, playStoreUrl, type Locale } from '../i18n/content';
 
 interface Props {
   locale: Locale;
+  /** Preview override: render one of the new hero options instead of the current hero. */
+  heroVariant?: 'a' | 'b' | 'c';
 }
-const { locale } = Astro.props;
+const { locale, heroVariant } = Astro.props;
 const t = homeCopy[locale];
 
 const icons: Record<string, string> = {
@@ -18,8 +21,8 @@ const icons: Record<string, string> = {
 };
 ---
 
-<Layout locale={locale}>
-  <header class="wrap hero">
+<Layout locale={locale} hideFooter={Boolean(heroVariant)}>
+  {heroVariant ? <HeroV2 locale={locale} variant={heroVariant} /> : <header class="wrap hero">
     <div>
       <span class="eyebrow">{t.eyebrow}</span>
       <h1>{t.title} <em>{t.titleEm}</em></h1>
@@ -48,7 +51,7 @@ const icons: Record<string, string> = {
     </div>
 
     <PhoneMockup locale={locale} />
-  </header>
+  </header>}
 
   <section class="section" id="features">
     <div class="wrap">
@@ -84,6 +87,7 @@ const icons: Record<string, string> = {
     </div>
   </section>
 
+  {!heroVariant && (
   <section class="cta" id="get">
     <div class="wrap">
       <h2>{t.ctaTitle}</h2>
@@ -100,4 +104,5 @@ const icons: Record<string, string> = {
       </div>
     </div>
   </section>
+  )}
 </Layout>

@@ -10,9 +10,11 @@ interface Props {
   description?: string;
   /** Path of the current page without locale prefix, e.g. "privacy". Empty for home. */
   path?: string;
+  /** Hide the site footer (used by the hero preview pages). */
+  hideFooter?: boolean;
 }
 
-const { locale, title, description, path = '' } = Astro.props;
+const { locale, title, description, path = '', hideFooter = false } = Astro.props;
 const m = meta[locale];
 const pageTitle = title ? `${title} — Outfittami` : m.title;
 
@@ -69,6 +71,6 @@ const ogImageAlt = locale === 'it' ? 'Outfittami — idee outfit dai vestiti che
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer locale={locale} />
+    {!hideFooter && <Footer locale={locale} />}
   </body>
 </html>

@@ -1,15 +1,16 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import PhoneMockup from './PhoneMockup.astro';
 import HeroV2 from './HeroV2.astro';
 import { home as homeCopy, playStoreUrl, type Locale } from '../i18n/content';
 
 interface Props {
   locale: Locale;
-  /** Preview override: render one of the new hero options instead of the current hero. */
+  /** Hero variant to render. B is the default home hero. */
   heroVariant?: 'a' | 'b' | 'c';
+  /** Preview pages hide the site footer and closing CTA. */
+  preview?: boolean;
 }
-const { locale, heroVariant } = Astro.props;
+const { locale, heroVariant = 'b', preview = false } = Astro.props;
 const t = homeCopy[locale];
 
 const icons: Record<string, string> = {
@@ -21,37 +22,8 @@ const icons: Record<string, string> = {
 };
 ---
 
-<Layout locale={locale} hideFooter={Boolean(heroVariant)}>
-  {heroVariant ? <HeroV2 locale={locale} variant={heroVariant} /> : <header class="wrap hero">
-    <div>
-      <span class="eyebrow">{t.eyebrow}</span>
-      <h1>{t.title} <em>{t.titleEm}</em></h1>
-      <p>{t.intro}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={playStoreUrl} target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-            ><path
-              d="M3 20.5V3.5c0-.7.7-1.1 1.3-.8l16 8.5c.6.3.6 1.2 0 1.5l-16 8.5c-.6.3-1.3-.1-1.3-.7Z"
-            /></svg
-          >
-          {t.play}
-        </a>
-        <a class="btn btn-ghost" href="#features">{t.secondary}</a>
-      </div>
-      <div class="meta">
-        {
-          t.stats.map((s) => (
-            <div>
-              <b>{s.value}</b>
-              {s.label}
-            </div>
-          ))
-        }
-      </div>
-    </div>
-
-    <PhoneMockup locale={locale} />
-  </header>}
+<Layout locale={locale} hideFooter={preview}>
+  <HeroV2 locale={locale} variant={heroVariant} />
 
   <section class="section" id="features">
     <div class="wrap">
@@ -87,7 +59,7 @@ const icons: Record<string, string> = {
     </div>
   </section>
 
-  {!heroVariant && (
+  {!preview && (
   <section class="cta" id="get">
     <div class="wrap">
       <h2>{t.ctaTitle}</h2>

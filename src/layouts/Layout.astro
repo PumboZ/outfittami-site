@@ -24,7 +24,7 @@ const canonical = new URL(locale === 'en' ? enPath : itPath, 'https://outfittami
 const enHref = new URL(enPath, 'https://outfittami.com').href;
 const itHref = new URL(itPath, 'https://outfittami.com').href;
 const ogImage = new URL(locale === 'it' ? '/assets/og-image-it.png' : '/assets/og-image.png', 'https://outfittami.com').href;
-const ogImageAlt = locale === 'it' ? 'Outfittami — il tuo guardaroba, ripensato' : 'Outfittami — your closet, reimagined';
+const ogImageAlt = locale === 'it' ? 'Outfittami — idee outfit dai vestiti che già possiedi' : 'Outfittami — outfit ideas from the clothes you own';
 ---
 
 <!doctype html>
@@ -59,9 +59,9 @@ const ogImageAlt = locale === 'it' ? 'Outfittami — il tuo guardaroba, ripensat
     <link rel="apple-touch-icon" href="/favicon.png" />
     <meta name="theme-color" content="#0a0a0a" />
 
-    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/playfair-display-latin-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bodoni-moda-latin-italic.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
     <a class="skip-link" href="#main">{a11y[locale].skipToContent}</a>

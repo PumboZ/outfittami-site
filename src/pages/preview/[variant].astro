@@ -1,0 +1,16 @@
+---
+import HomePage from '../../components/HomePage.astro';
+import HeroPreviewBar from '../../components/HeroPreviewBar.astro';
+
+export function getStaticPaths() {
+  return ['a', 'b', 'c'].map((v) => ({ params: { variant: `hero-${v}` }, props: { variant: v as 'a' | 'b' | 'c' } }));
+}
+
+interface Props {
+  variant: 'a' | 'b' | 'c';
+}
+const { variant } = Astro.props;
+---
+
+<HomePage locale="en" heroVariant={variant} preview />
+<HeroPreviewBar variant={variant} locale="en" />

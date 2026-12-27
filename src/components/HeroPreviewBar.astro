@@ -1,0 +1,132 @@
+---
+import type { Locale } from '../i18n/content';
+
+interface Props {
+  variant: 'a' | 'b' | 'c';
+  locale: Locale;
+}
+
+const { variant, locale } = Astro.props;
+const variants = [
+  { id: 'a', short: 'A', label: 'Outfits front' },
+  { id: 'b', short: 'B', label: 'Closet front' },
+  { id: 'c', short: 'C', label: 'Side by side' },
+] as const;
+const hrefFor = (v: string) => (locale === 'it' ? `/it/preview/hero-${v}/` : `/preview/hero-${v}/`);
+---
+
+<aside class="pv-bar" aria-label="Hero preview options">
+  <span class="pv-tag">Hero preview</span>
+  <nav class="pv-opts">
+    {
+      variants.map((v) => (
+        <a href={hrefFor(v.id)} class:list={['pv-opt', { on: v.id === variant }]} aria-current={v.id === variant ? 'page' : undefined}>
+          <b>{v.short}</b>
+          <span class="pv-opt-label">{v.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+  <span class="pv-sep" aria-hidden="true"></span>
+  <a class="pv-lang" href={locale === 'en' ? `/it/preview/hero-${variant}/` : `/preview/hero-${variant}/`} hreflang={locale === 'en' ? 'it' : 'en'}>
+    {locale === 'en' ? 'IT' : 'EN'}
+  </a>
+  <a class="pv-live" href={locale === 'en' ? '/' : '/it/'}>Home</a>
+</aside>
+
+<style>
+  .pv-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 18px;
+    z-index: 60;
+    width: max-content;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    max-width: calc(100vw - 24px);
+    padding: 7px 10px 7px 14px;
+    border: 1px solid #2c2c2c;
+    border-radius: 999px;
+    background: rgba(15, 15, 15, 0.92);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+    color: var(--muted);
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+  .pv-tag {
+    color: var(--faint);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .pv-opts {
+    display: flex;
+    gap: 4px;
+  }
+  .pv-opt {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    color: var(--muted);
+    transition: background-color 0.18s, color 0.18s;
+  }
+  .pv-opt b {
+    font-weight: 700;
+    color: var(--text);
+  }
+  .pv-opt.on b {
+    color: #fff;
+  }
+  .pv-opt:hover {
+    color: var(--text);
+  }
+  .pv-opt.on {
+    background: var(--purple);
+    color: #fff;
+  }
+  .pv-sep {
+    width: 1px;
+    height: 16px;
+    background: #2f2f2f;
+  }
+  .pv-lang,
+  .pv-live {
+    padding: 6px 4px;
+    color: var(--muted);
+  }
+  .pv-lang:hover,
+  .pv-live:hover {
+    color: var(--purple-light);
+  }
+
+  @media (max-width: 720px) {
+    .pv-bar {
+      flex-wrap: wrap;
+      justify-content: center;
+      border-radius: 18px;
+      padding: 8px 10px;
+      gap: 6px 10px;
+      white-space: normal;
+    }
+    .pv-tag {
+      display: none;
+    }
+    .pv-opt {
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .pv-opt-label {
+      display: none;
+    }
+    .pv-sep {
+      display: none;
+    }
+  }
+</style>

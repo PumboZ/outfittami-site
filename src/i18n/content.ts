@@ -4,12 +4,12 @@ export const locales = ['en', 'it'] as const;
 
 export const meta = {
   en: {
-    title: 'Outfittami — outfit ideas from the clothes you own',
+    title: 'Outfittami | Outfit ideas from the clothes you own',
     description:
       'Outfittami turns the clothes you already own into outfits that feel new. Photograph your closet, organise it automatically, and get outfit ideas made for your style.',
   },
   it: {
-    title: 'Outfittami — idee outfit dai vestiti che già possiedi',
+    title: 'Outfittami | Idee outfit dai vestiti che già possiedi',
     description:
       'Outfittami trasforma i vestiti che già possiedi in outfit che sembrano nuovi. Fotografa il guardaroba, ordinalo automaticamente e ricevi idee su misura per il tuo stile.',
   },
@@ -138,7 +138,7 @@ export const home = {
         n: '02',
         icon: 'sparkle',
         title: 'Outfit su richiesta',
-        body: 'Look completi generati dai capi che già ami — per il lavoro, la sera o una domenica lenta.',
+        body: 'Look completi generati dai capi che già ami: per il lavoro, la sera o una domenica lenta.',
       },
       {
         n: '03',

@@ -5,7 +5,7 @@ export const photos = {
   sageSweatshirt: '/assets/hero/sage-sweatshirt.webp',
   rustSweater: '/assets/hero/rust-sweater.webp',
   indigoJeans: '/assets/hero/indigo-jeans.webp',
-  charcoalJeans: '/assets/hero/charcoal-jeans.webp',
+  washedJeans: '/assets/hero/washed-jeans.webp',
   stoneChinos: '/assets/hero/stone-chinos.webp',
   whiteSneakers: '/assets/hero/white-sneakers.webp',
   brownLoafers: '/assets/hero/brown-loafers.webp',
@@ -13,13 +13,13 @@ export const photos = {
 
 const closetRows = [
   { count: 4, photos: [photos.oatmealCardigan, photos.sageSweatshirt, photos.rustSweater] },
-  { count: 3, photos: [photos.indigoJeans, photos.charcoalJeans, photos.stoneChinos] },
+  { count: 3, photos: [photos.indigoJeans, photos.washedJeans, photos.stoneChinos] },
   { count: 2, photos: [photos.whiteSneakers, photos.brownLoafers] },
 ];
 
 const looks = [
   { large: photos.indigoJeans, top: photos.rustSweater, bottom: photos.whiteSneakers, items: 3, affinity: 82 },
-  { large: photos.charcoalJeans, top: photos.sageSweatshirt, bottom: photos.brownLoafers, items: 3, affinity: 76 },
+  { large: photos.washedJeans, top: photos.sageSweatshirt, bottom: photos.brownLoafers, items: 3, affinity: 76 },
 ];
 
 export const appUi = {

@@ -6,12 +6,8 @@ import { home as homeCopy, type Locale } from '../i18n/content';
 
 interface Props {
   locale: Locale;
-  /** Hero variant to render. B is the default home hero. */
-  heroVariant?: 'a' | 'b' | 'c';
-  /** Preview pages hide the site footer and closing CTA. */
-  preview?: boolean;
 }
-const { locale, heroVariant = 'b', preview = false } = Astro.props;
+const { locale } = Astro.props;
 const t = homeCopy[locale];
 
 const icons: Record<string, string> = {
@@ -23,8 +19,8 @@ const icons: Record<string, string> = {
 };
 ---
 
-<Layout locale={locale} hideFooter={preview}>
-  <HeroV2 locale={locale} variant={heroVariant} preview={preview} />
+<Layout locale={locale}>
+  <HeroV2 locale={locale} />
 
   <section class="section" id="features">
     <div class="wrap">
@@ -60,7 +56,6 @@ const icons: Record<string, string> = {
     </div>
   </section>
 
-  {!preview && (
   <section class="cta" id="get">
     <div class="wrap">
       <h2>{t.ctaTitle}</h2>
@@ -79,7 +74,6 @@ const icons: Record<string, string> = {
       </ol>
     </div>
   </section>
-  )}
 </Layout>
 
 <style>

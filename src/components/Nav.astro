@@ -27,10 +27,25 @@ const otherHref = locale === 'en'
       <a href={termsHref}>{t.terms}</a>
     </div>
     <div class="nav-actions">
-      <a class="lang-switch" href={otherHref} aria-label={t.switchLabel}>
+      <a
+        class="lang-switch"
+        href={otherHref}
+        aria-label={t.switchLabel}
+        data-set-locale={locale === 'en' ? 'it' : 'en'}
+      >
         <span lang={locale === 'en' ? 'it' : 'en'}>{t.switch}</span>
       </a>
       <a class="btn btn-ghost" href={`${homeHref}#get`}>{t.get}</a>
     </div>
   </div>
 </nav>
+
+<script is:inline>
+  document.addEventListener('click', (event) => {
+    const target = event.target instanceof Element ? event.target.closest('[data-set-locale]') : null;
+    if (!target) return;
+    try {
+      localStorage.setItem('outfittami-locale', target.getAttribute('data-set-locale'));
+    } catch {}
+  });
+</script>

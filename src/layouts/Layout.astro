@@ -62,6 +62,26 @@ const ogImageAlt = locale === 'it' ? 'Outfittami — idee outfit dai vestiti che
     <link rel="preload" href="/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/bodoni-moda-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/bodoni-moda-latin-italic.woff2" as="font" type="font/woff2" crossorigin />
+
+    {
+      locale === 'en' && path === '' && (
+        <script is:inline>
+          (() => {
+            const key = 'outfittami-locale';
+            try {
+              const saved = localStorage.getItem(key);
+              if (saved === 'it') {
+                location.replace('/it/');
+                return;
+              }
+              if (saved === 'en') return;
+            } catch {}
+            const lang = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+            if (lang === 'it' || lang.startsWith('it-')) location.replace('/it/');
+          })();
+        </script>
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">{a11y[locale].skipToContent}</a>

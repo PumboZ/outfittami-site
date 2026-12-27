@@ -9,7 +9,7 @@ Each image was cropped/resized to 665×846 WebP for the in-app tiles.
 | `oatmeal-cardigan.webp` | [Pexels 5807046](https://www.pexels.com/photo/beige-knitwear-with-floral-pattern-5807046/) |
 | `sage-sweatshirt.webp` | [Pexels 9594694](https://www.pexels.com/photo/a-hanged-sweatshirt-9594694/) |
 | `rust-sweater.webp` | [Pexels 4210854](https://www.pexels.com/photo/woolen-sweater-put-on-back-of-chair-4210854/) |
-| `indigo-jeans.webp` | [Pexels 6764124](https://www.pexels.com/photo/stacked-up-denim-pants-6764124/) |
+| `indigo-jeans.webp` | [Pexels 4546763](https://www.pexels.com/photo/a-stack-of-folded-denim-pants-4546763/) |
 | `washed-jeans.webp` | [Pexels 6924338](https://www.pexels.com/photo/a-denim-jeans-with-black-belt-on-gray-crochet-fabric-6924338/) |
 | `stone-chinos.webp` | [Pexels 17135748](https://www.pexels.com/photo/new-women-s-pants-17135748/) |
 | `white-sneakers.webp` | [Pexels 5788986](https://www.pexels.com/photo/close-up-shot-of-white-sneakers-5788986/) |

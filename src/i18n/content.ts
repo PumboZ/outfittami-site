@@ -138,7 +138,7 @@ export const home = {
         n: '02',
         icon: 'sparkle',
         title: 'Outfit su richiesta',
-        body: 'Look completi generati dai capi che già ami — per il lavoro, la sera o una domenica lenta.',
+        body: 'Look completi generati dai capi che già ami: per il lavoro, la sera o una domenica lenta.',
       },
       {
         n: '03',

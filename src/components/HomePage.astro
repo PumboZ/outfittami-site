@@ -1,7 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import HeroV2 from './HeroV2.astro';
-import { home as homeCopy, playStoreUrl, type Locale } from '../i18n/content';
+import WaitlistForm from './WaitlistForm.astro';
+import { home as homeCopy, type Locale } from '../i18n/content';
 
 interface Props {
   locale: Locale;
@@ -23,7 +24,7 @@ const icons: Record<string, string> = {
 ---
 
 <Layout locale={locale} hideFooter={preview}>
-  <HeroV2 locale={locale} variant={heroVariant} />
+  <HeroV2 locale={locale} variant={heroVariant} preview={preview} />
 
   <section class="section" id="features">
     <div class="wrap">
@@ -63,18 +64,75 @@ const icons: Record<string, string> = {
   <section class="cta" id="get">
     <div class="wrap">
       <h2>{t.ctaTitle}</h2>
-      <p>{t.ctaBody}</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href={playStoreUrl} target="_blank" rel="noopener">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"
-            ><path
-              d="M3 20.5V3.5c0-.7.7-1.1 1.3-.8l16 8.5c.6.3.6 1.2 0 1.5l-16 8.5c-.6.3-1.3-.1-1.3-.7Z"
-            /></svg
-          >
-          {t.ctaButton}
-        </a>
-      </div>
+      <p class="cta-lead">{t.ctaBody}</p>
+      <WaitlistForm locale={locale} source="home-cta" />
+      <ol class="wl-steps" aria-label={t.waitlist.stepsLabel}>
+        {
+          t.waitlist.steps.map((step, i) => (
+            <li>
+              <span class="wl-step-num" aria-hidden="true">0{i + 1}</span>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))
+        }
+      </ol>
     </div>
   </section>
   )}
 </Layout>
+
+<style>
+  .cta :global(.cta-lead) {
+    max-width: 540px;
+    margin-bottom: 36px;
+    line-height: 1.65;
+  }
+  .wl-steps {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    max-width: 880px;
+    margin: 54px auto 0;
+    padding: 32px 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    text-align: left;
+  }
+  .wl-step-num {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--purple-light);
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .wl-steps h3 {
+    margin: 0 0 6px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .wl-steps p {
+    max-width: 250px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  @media (max-width: 760px) {
+    .wl-steps {
+      grid-template-columns: 1fr;
+      gap: 22px;
+      max-width: 520px;
+      margin-top: 42px;
+    }
+    .wl-steps p {
+      max-width: none;
+    }
+  }
+</style>

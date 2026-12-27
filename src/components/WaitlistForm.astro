@@ -1,0 +1,325 @@
+---
+import {
+  home as homeCopy,
+  supportEmail,
+  waitlistEndpoint,
+  type Locale,
+} from '../i18n/content';
+
+interface Props {
+  locale: Locale;
+  /** Where the signup came from, stored with the entry for context. */
+  source?: string;
+}
+
+const { locale, source = 'home' } = Astro.props;
+const t = homeCopy[locale].waitlist;
+const privacyHref = locale === 'it' ? '/it/privacy/' : '/privacy/';
+const [noJsBefore, noJsAfter] = t.noJs.split(supportEmail);
+---
+
+<div class="wl" data-waitlist-root>
+  <form
+    class="wl-form"
+    method="post"
+    action={waitlistEndpoint}
+    data-waitlist-form
+    data-msg-submitting={t.submitting}
+    data-msg-invalid={t.invalid}
+    data-msg-error={t.error}
+    data-msg-rate-limited={t.rateLimited}
+  >
+    <label class="wl-label" for="waitlist-email">{t.label}</label>
+    <div class="wl-row">
+      <input
+        class="wl-input"
+        id="waitlist-email"
+        name="email"
+        type="email"
+        inputmode="email"
+        autocomplete="email"
+        autocapitalize="off"
+        spellcheck="false"
+        placeholder={t.placeholder}
+        maxlength="254"
+        required
+        aria-describedby="waitlist-note waitlist-status"
+        data-waitlist-input
+      />
+      <button class="btn btn-primary wl-submit" type="submit" data-waitlist-submit>
+        {t.button}
+      </button>
+    </div>
+    <div class="wl-hp" aria-hidden="true">
+      <label for="waitlist-website">Website</label>
+      <input id="waitlist-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+    <input type="hidden" name="locale" value={locale} />
+    <input type="hidden" name="source" value={source} />
+    <p class="wl-note" id="waitlist-note">
+      {t.note} <a href={privacyHref}>{t.privacy}</a>
+    </p>
+    <p class="wl-status" id="waitlist-status" role="status" aria-live="polite" data-waitlist-status></p>
+  </form>
+
+  <div class="wl-success" tabindex="-1" data-waitlist-success hidden>
+    <span class="wl-check" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m5 12.5 4.5 4.5L19 7.5" />
+      </svg>
+    </span>
+    <h3>{t.successTitle}</h3>
+    <p class="wl-success-email" data-waitlist-email></p>
+    <p class="wl-success-body">{t.successBody}</p>
+    <p class="wl-success-note">{t.successNote}</p>
+  </div>
+
+  <noscript>
+    <style is:inline>.wl-form { display: none !important; }</style>
+    <p class="wl-note">
+      {noJsBefore}<a href={`mailto:${supportEmail}`}>{supportEmail}</a>{noJsAfter}
+    </p>
+  </noscript>
+</div>
+
+<script>
+  const setupWaitlist = () => {
+    document.querySelectorAll('[data-waitlist-root]').forEach((root) => {
+      const form = root.querySelector('[data-waitlist-form]');
+      const status = root.querySelector('[data-waitlist-status]');
+      const success = root.querySelector('[data-waitlist-success]');
+      const input = root.querySelector('[data-waitlist-input]');
+      const submit = form && form.querySelector('[data-waitlist-submit]');
+      if (!form || !status || !success || !input || !submit) return;
+
+      const endpoint = form.getAttribute('action') || '';
+      const buttonLabel = submit.textContent || '';
+
+      const setError = (message) => {
+        form.classList.add('is-error');
+        input.setAttribute('aria-invalid', 'true');
+        status.textContent = message;
+      };
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (submit.disabled) return;
+
+        const data = new FormData(form);
+        const email = String(data.get('email') || '').trim();
+        const body = new URLSearchParams();
+        data.forEach((value, key) => {
+          if (typeof value === 'string') body.append(key, value);
+        });
+
+        form.classList.remove('is-error');
+        input.removeAttribute('aria-invalid');
+        status.textContent = '';
+        submit.disabled = true;
+        submit.textContent = form.dataset.msgSubmitting || buttonLabel;
+
+        try {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { Accept: 'application/json' },
+            body,
+          });
+
+          if (response.ok) {
+            const emailTarget = root.querySelector('[data-waitlist-email]');
+            if (emailTarget) emailTarget.textContent = email;
+            form.hidden = true;
+            success.hidden = false;
+            success.focus();
+            return;
+          }
+
+          let message = form.dataset.msgError || '';
+          if (response.status === 422) message = form.dataset.msgInvalid || message;
+          else if (response.status === 429) message = form.dataset.msgRateLimited || message;
+          setError(message);
+        } catch {
+          setError(form.dataset.msgError || '');
+        } finally {
+          submit.disabled = false;
+          submit.textContent = buttonLabel;
+        }
+      });
+    });
+  };
+
+  setupWaitlist();
+</script>
+
+<style>
+  .wl {
+    position: relative;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .wl [hidden] {
+    display: none !important;
+  }
+  .wl-form {
+    text-align: left;
+  }
+  .wl-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .wl-row {
+    display: flex;
+    gap: 10px;
+  }
+  .wl-input {
+    flex: 1;
+    min-width: 0;
+    height: 50px;
+    padding: 0 20px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1;
+    transition: border-color 0.2s, background-color 0.2s;
+  }
+  .wl-input::placeholder {
+    color: var(--faint);
+    opacity: 1;
+  }
+  .wl-input:hover {
+    border-color: var(--faint);
+  }
+  .wl-input:focus-visible {
+    border-color: var(--purple-light);
+  }
+  .wl-submit {
+    flex: none;
+    justify-content: center;
+    height: 50px;
+    padding: 0 24px;
+    white-space: nowrap;
+  }
+  .wl-submit:disabled {
+    opacity: 0.72;
+    cursor: progress;
+    transform: none;
+  }
+  .wl-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .wl-note {
+    margin: 12px 0 0;
+    max-width: none;
+    color: var(--faint);
+    font-size: 13px;
+    line-height: 1.55;
+    text-align: left;
+  }
+  .wl-note a {
+    color: var(--muted);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .wl-note a:hover {
+    color: var(--purple-light);
+  }
+  .wl-status {
+    margin: 12px 0 0;
+    max-width: none;
+    min-height: 22px;
+    color: #f2b8b5;
+    font-size: 13.5px;
+    line-height: 1.5;
+    text-align: left;
+  }
+  .wl-form.is-error .wl-input {
+    border-color: #e08a8a;
+  }
+  .wl-success {
+    padding: 30px 28px 28px;
+    border: 1px solid rgba(162, 118, 201, 0.4);
+    border-radius: 22px;
+    background: linear-gradient(180deg, rgba(123, 76, 161, 0.16), rgba(17, 17, 17, 0.92));
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+    text-align: center;
+  }
+  .wl-success:focus {
+    outline: none;
+  }
+  .wl-success:focus-visible {
+    outline: 2px solid var(--purple-light);
+    outline-offset: 3px;
+  }
+  .wl-check {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 16px;
+    border-radius: 50%;
+    background: var(--purple);
+    color: #fff;
+    box-shadow: 0 8px 22px rgba(123, 76, 161, 0.4);
+  }
+  .wl-check svg {
+    width: 22px;
+    height: 22px;
+  }
+  .wl-success h3 {
+    color: var(--text);
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+  }
+  .wl-success-email {
+    margin: 10px 0 0;
+    max-width: none;
+    color: var(--purple-light);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .wl-success-body {
+    margin: 14px auto 0;
+    max-width: 420px;
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .wl-success-note {
+    margin: 10px auto 0;
+    max-width: 420px;
+    color: var(--faint);
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+  @media (max-width: 560px) {
+    .wl-row {
+      flex-direction: column;
+    }
+    .wl-input {
+      flex: none;
+      width: 100%;
+    }
+    .wl-submit {
+      width: 100%;
+    }
+    .wl-success {
+      padding: 26px 20px 24px;
+    }
+  }
+</style>

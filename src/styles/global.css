@@ -290,6 +290,7 @@ p { text-wrap: pretty; }
   inset: auto 0 -200px 0;
   height: 400px;
   background: radial-gradient(ellipse at center, rgba(123, 76, 161, 0.28), transparent 65%);
+  pointer-events: none;
 }
 .cta h2 { font-family: var(--serif); font-size: clamp(38px, 5.4vw, 62px); font-weight: 500; line-height: 1; letter-spacing: -0.012em; max-width: 820px; margin: 0 auto; position: relative; }
 .cta p { color: var(--muted); margin: 16px auto 32px; max-width: 460px; position: relative; }

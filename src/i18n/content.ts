@@ -16,8 +16,8 @@ export const meta = {
 };
 
 export const nav = {
-  en: { features: 'Features', privacy: 'Privacy', terms: 'Terms', get: 'Get the beta', switch: 'Italiano', switchLabel: 'Switch to Italian' },
-  it: { features: 'Funzioni', privacy: 'Privacy', terms: 'Termini', get: 'Prova la beta', switch: 'English', switchLabel: 'Passa all’italiano' },
+  en: { features: 'Features', privacy: 'Privacy', terms: 'Terms', get: 'Get an invite', switch: 'Italiano', switchLabel: 'Switch to Italian' },
+  it: { features: 'Funzioni', privacy: 'Privacy', terms: 'Termini', get: 'Richiedi invito', switch: 'English', switchLabel: 'Passa all’italiano' },
 };
 
 export const a11y = {
@@ -30,16 +30,17 @@ export const footer = {
   it: { rights: '© 2026 Outfittami', privacy: 'Privacy', terms: 'Termini', delete: 'Elimina account' },
 };
 
-const packageName = 'com.pumboz.catalog';
+export const supportEmail = 'support@outfittami.com';
 
 /**
- * While the app is in closed testing, its Play Store listing is not public.
- * This opt-in URL is what invited testers use to join the beta. Once the
- * production release is live, switch this to `productionPlayStoreUrl`.
+ * Base URL of the Outfittami API. The site is static, so the beta waitlist
+ * form posts here. Override at build time with PUBLIC_API_URL when the API
+ * moves to a different host.
  */
-export const playStoreUrl = `https://play.google.com/apps/testing/${packageName}`;
-export const productionPlayStoreUrl = `https://play.google.com/store/apps/details?id=${packageName}`;
-export const supportEmail = 'support@outfittami.com';
+export const apiBaseUrl = (
+  (import.meta.env.PUBLIC_API_URL as string | undefined) || 'https://outfittami.viewdns.net'
+).replace(/\/+$/, '');
+export const waitlistEndpoint = `${apiBaseUrl}/api/waitlist`;
 
 export const home = {
   en: {
@@ -48,7 +49,7 @@ export const home = {
     titleEm: 'stylist.',
     intro:
       'Outfittami turns the clothes you already own into outfits that feel new. Snap a photo, let it organise your closet, and get suggestions made for your style.',
-    play: 'Join the Android beta',
+    play: 'Request an invite',
     secondary: 'See how it works',
     stats: [
       { value: 'Private', label: 'by default' },
@@ -80,8 +81,38 @@ export const home = {
       },
     ],
     ctaTitle: 'Your next favourite outfit is already in your closet.',
-    ctaBody: 'Join the closed beta and start wearing what you own.',
-    ctaButton: 'Join the Android beta',
+    ctaBody:
+      'Outfittami is in closed beta on Android. Leave your Google email and we’ll send you a Play invite when your spot opens.',
+    waitlist: {
+      label: 'Google email',
+      placeholder: 'you@gmail.com',
+      button: 'Request an invite',
+      submitting: 'Sending…',
+      note: 'Android only for now. We’ll only email you about your beta invite.',
+      privacy: 'Privacy Policy',
+      invalid: 'Enter a valid email address.',
+      error: 'Something went wrong. Please try again, or email support@outfittami.com.',
+      rateLimited: 'Too many requests. Please try again in a minute.',
+      noJs: 'This form needs JavaScript. Email support@outfittami.com and we’ll add you to the beta.',
+      successTitle: 'You’re on the list.',
+      successBody: 'We’ll send your Play invite here when your spot opens. Use the same Google account to accept it.',
+      successNote: 'Invites go out in batches, so it can take a few days.',
+      stepsLabel: 'How the closed beta works',
+      steps: [
+        {
+          title: 'Leave your Google email',
+          body: 'Use the account you’ll sign in to Outfittami with.',
+        },
+        {
+          title: 'Get your Play invite',
+          body: 'We email invites in batches, so it can take a few days.',
+        },
+        {
+          title: 'Install and sign in',
+          body: 'Accept the invite, install the app and continue with Google.',
+        },
+      ],
+    },
   },
   it: {
     eyebrow: 'Dal guardaroba all’outfit',
@@ -89,7 +120,7 @@ export const home = {
     titleEm: 'personale.',
     intro:
       'Outfittami trasforma i vestiti che già possiedi in outfit che sembrano nuovi. Fotografa un capo, lascia che organizzi il guardaroba e ricevi suggerimenti su misura per il tuo stile.',
-    play: 'Partecipa alla beta Android',
+    play: 'Richiedi un invito',
     secondary: 'Scopri come funziona',
     stats: [
       { value: 'Privato', label: 'per impostazione predefinita' },
@@ -121,8 +152,38 @@ export const home = {
       },
     ],
     ctaTitle: 'Il tuo prossimo outfit preferito è già nel tuo guardaroba.',
-    ctaBody: 'Partecipa alla beta chiusa e inizia a indossare ciò che possiedi.',
-    ctaButton: 'Partecipa alla beta Android',
+    ctaBody:
+      'Outfittami è in beta chiusa su Android. Lascia la tua email Google e ti invieremo il link per partecipare appena si libera un posto.',
+    waitlist: {
+      label: 'Email Google',
+      placeholder: 'nome@gmail.com',
+      button: 'Richiedi un invito',
+      submitting: 'Invio…',
+      note: 'Per ora solo Android. Ti scriveremo solo per l’invito alla beta.',
+      privacy: 'Informativa sulla privacy',
+      invalid: 'Inserisci un indirizzo email valido.',
+      error: 'Qualcosa è andato storto. Riprova o scrivi a support@outfittami.com.',
+      rateLimited: 'Troppe richieste. Riprova tra un minuto.',
+      noJs: 'Il modulo richiede JavaScript. Scrivi a support@outfittami.com e ti aggiungiamo alla beta.',
+      successTitle: 'Sei in lista.',
+      successBody: 'Ti invieremo qui il link per partecipare alla beta appena si libera un posto. Accedi con lo stesso account Google.',
+      successNote: 'Gli inviti partono a gruppi, quindi può volerci qualche giorno.',
+      stepsLabel: 'Come funziona la beta chiusa',
+      steps: [
+        {
+          title: 'Lascia la tua email Google',
+          body: 'Usa l’account con cui accederai a Outfittami.',
+        },
+        {
+          title: 'Ricevi l’invito Play',
+          body: 'Inviamo gli inviti a gruppi, quindi può volerci qualche giorno.',
+        },
+        {
+          title: 'Installa e accedi',
+          body: 'Accetta l’invito, installa l’app e continua con Google.',
+        },
+      ],
+    },
   },
 };
 
@@ -176,11 +237,13 @@ export type LegalSection = { title: string; body: string[]; bullets?: string[] }
 
 const updated = '10 December 2026';
 const aggiornata = '10 dicembre 2026';
+const privacyUpdated = '27 December 2026';
+const privacyUpdatedIt = '27 dicembre 2026';
 
 export const privacy: Record<Locale, LegalDoc> = {
   en: {
     title: 'Privacy Policy',
-    updated,
+    updated: privacyUpdated,
     intro:
       'This Privacy Policy explains how Outfittami (“we”, “us”) collects, uses, stores and shares your information when you use the Outfittami app and this website (the “Service”).',
     sections: [
@@ -196,6 +259,7 @@ export const privacy: Record<Locale, LegalDoc> = {
         body: ['We collect the following categories of information:'],
         bullets: [
           'Google account data. When you sign in with Google, we receive your name, email address, profile picture and a Google account identifier. We use these to create and authenticate your account.',
+          'Waitlist email. If you request a beta invite on this website, we collect the email address you enter, together with the site language, the page you signed up from and the time of your request. Use the Google account you will sign in with when you join the app.',
           'Closet content. Photos of clothing items that you take or choose, the categories and notes you add, and the outfits you create.',
           'Purchase data. If you buy a subscription, Google Play provides purchase status and a purchase token so we can unlock your plan. We never receive your card or bank details.',
           'Diagnostics. App version, platform, and error or event data. Telemetry is stored locally by default and is only sent to us if you enable diagnostics.',
@@ -208,6 +272,7 @@ export const privacy: Record<Locale, LegalDoc> = {
           'Provide the Service: store and sync your closet, generate outfit suggestions, and show your saved looks.',
           'Authenticate you and keep your account secure.',
           'Process subscriptions and verify purchases with Google Play.',
+          'Send your beta invite and related messages when you ask to join the closed beta on this website.',
           'Respond to support requests and improve the app.',
           'Comply with legal obligations and prevent abuse.',
         ],
@@ -241,11 +306,13 @@ export const privacy: Record<Locale, LegalDoc> = {
         body: [
           'Your account data and the photos you sync are stored on our servers. We protect data in transit with HTTPS and use reasonable technical and organisational measures to keep it secure. No method of transmission or storage is completely secure.',
           'We keep your information while your account is active. When you delete your account, we delete or anonymize the associated data, except where we must keep records for legal, tax or fraud-prevention reasons. Backups may take a short period to expire.',
+          'Waitlist details are kept until the closed beta ends or until you ask us to remove you, whichever comes first. You can ask us to delete your waitlist entry at any time by emailing support@outfittami.com.',
         ],
       },
       {
         title: 'Your choices and rights',
         body: [
+          'If you asked to join the beta on our website, you can ask us to remove your email from the waitlist at any time by emailing support@outfittami.com.',
           'You can delete your account and its data at any time from Settings in the app, or by following the instructions on our Delete account page. You can also control camera and photo permissions in your device settings.',
           'If you are in the European Economic Area or the UK, you have the right to access, correct, delete or export your data, to object to or restrict certain processing, and to withdraw consent. To exercise these rights, email support@outfittami.com. You may also complain to your local data protection authority (in Italy, the Garante per la protezione dei dati personali).',
         ],
@@ -276,7 +343,7 @@ export const privacy: Record<Locale, LegalDoc> = {
   },
   it: {
     title: 'Informativa sulla privacy',
-    updated: aggiornata,
+    updated: privacyUpdatedIt,
     intro:
       'La presente Informativa sulla privacy spiega come Outfittami (“noi”) raccoglie, utilizza, conserva e condivide le tue informazioni quando usi l’app Outfittami e questo sito web (il “Servizio”).',
     sections: [
@@ -292,6 +359,7 @@ export const privacy: Record<Locale, LegalDoc> = {
         body: ['Raccogliamo le seguenti categorie di informazioni:'],
         bullets: [
           'Dati dell’account Google. Quando accedi con Google, riceviamo nome, indirizzo email, immagine del profilo e un identificativo dell’account Google. Li usiamo per creare e autenticare il tuo account.',
+          'Email per la beta. Se richiedi un invito alla beta su questo sito, raccogliamo l’indirizzo email che inserisci, insieme alla lingua del sito, alla pagina da cui invii la richiesta e all’orario della richiesta. Usa l’account Google con cui accederai all’app.',
           'Contenuti del guardaroba. Foto dei capi che scatti o scegli, categorie e note che aggiungi e outfit che crei.',
           'Dati sugli acquisti. Se acquisti un abbonamento, Google Play ci fornisce lo stato dell’acquisto e un token di acquisto per sbloccare il piano. Non riceviamo mai i dati della tua carta o del tuo conto.',
           'Diagnostica. Versione dell’app, piattaforma e dati su errori o eventi. La telemetria è archiviata localmente per impostazione predefinita e ci viene inviata solo se abiliti la diagnostica.',
@@ -304,6 +372,7 @@ export const privacy: Record<Locale, LegalDoc> = {
           'Fornire il Servizio: archiviare e sincronizzare il guardaroba, generare suggerimenti di outfit e mostrare i look salvati.',
           'Autenticarti e mantenere sicuro il tuo account.',
           'Gestire gli abbonamenti e verificare gli acquisti con Google Play.',
+          'Inviarti l’invito alla beta e i messaggi correlati quando chiedi di partecipare alla beta chiusa su questo sito.',
           'Rispondere alle richieste di assistenza e migliorare l’app.',
           'Rispettare obblighi legali e prevenire abusi.',
         ],
@@ -337,11 +406,13 @@ export const privacy: Record<Locale, LegalDoc> = {
         body: [
           'I dati del tuo account e le foto sincronizzate sono archiviati sui nostri server. Proteggiamo i dati in transito con HTTPS e adottiamo misure tecniche e organizzative ragionevoli per mantenerli sicuri. Nessun metodo di trasmissione o archiviazione è completamente sicuro.',
           'Conserviamo le informazioni finché il tuo account è attivo. Quando elimini l’account, cancelliamo o anonimizziamo i dati associati, salvo i casi in cui dobbiamo conservare registrazioni per motivi legali, fiscali o di prevenzione frodi. I backup possono richiedere un breve periodo per scadere.',
+          'I dati della lista d’attesa sono conservati fino al termine della beta chiusa o fino a quando non ci chiedi di cancellarli, a seconda di quale avvenga prima. Puoi chiederci di rimuovere la tua richiesta in qualsiasi momento scrivendo a support@outfittami.com.',
         ],
       },
       {
         title: 'Le tue scelte e i tuoi diritti',
         body: [
+          'Se hai chiesto di partecipare alla beta sul nostro sito, puoi chiederci di rimuovere la tua email dalla lista d’attesa in qualsiasi momento scrivendo a support@outfittami.com.',
           'Puoi eliminare il tuo account e i relativi dati in qualsiasi momento da Impostazioni nell’app, oppure seguendo le istruzioni nella pagina Elimina account. Puoi anche gestire i permessi di fotocamera e foto dalle impostazioni del dispositivo.',
           'Se ti trovi nello Spazio Economico Europeo o nel Regno Unito, hai il diritto di accedere, correggere, cancellare o esportare i tuoi dati, di opporti o limitare determinati trattamenti e di revocare il consenso. Per esercitare questi diritti, scrivi a support@outfittami.com. Puoi anche proporre reclamo all’autorità di protezione dei dati competente (in Italia, il Garante per la protezione dei dati personali).',
         ],

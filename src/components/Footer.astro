@@ -13,7 +13,10 @@ const deleteHref = locale === 'it' ? '/it/delete-account/' : '/delete-account/';
 ---
 <footer class="site-footer">
   <div class="wrap foot">
-    <div>{t.rights} · <a href={`mailto:${supportEmail}`}>{supportEmail}</a></div>
+    <div class="foot-meta">
+      <span>{t.rights}</span>
+      <a href={`mailto:${supportEmail}`}>{supportEmail}</a>
+    </div>
     <div class="foot-links">
       <a href={privacyHref}>{t.privacy}</a>
       <a href={termsHref}>{t.terms}</a>

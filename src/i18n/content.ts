@@ -44,7 +44,6 @@ export const waitlistEndpoint = `${apiBaseUrl}/api/waitlist`;
 
 export const home = {
   en: {
-    eyebrow: 'From closet to outfit',
     title: 'Your personal',
     titleEm: 'stylist.',
     intro:
@@ -52,11 +51,10 @@ export const home = {
     play: 'Request an invite',
     secondary: 'See how it works',
     stats: [
-      { value: 'Private', label: 'by default' },
+      { value: 'Private', label: '' },
       { value: 'Free', label: 'to start' },
       { value: 'Android', label: 'in closed beta' },
     ],
-    featuresEyebrow: 'What it does',
     featuresTitle: 'A wardrobe that thinks with you.',
     featuresIntro:
       'Snap each piece once. Outfittami sorts your closet for you, then builds outfits from what you already own.',
@@ -115,7 +113,6 @@ export const home = {
     },
   },
   it: {
-    eyebrow: 'Dal guardaroba all’outfit',
     title: 'Il tuo stilista',
     titleEm: 'personale.',
     intro:
@@ -123,11 +120,10 @@ export const home = {
     play: 'Richiedi un invito',
     secondary: 'Scopri come funziona',
     stats: [
-      { value: 'Privato', label: 'per impostazione predefinita' },
-      { value: 'Gratis', label: 'per iniziare' },
+      { value: 'Privato', label: '' },
+      { value: 'Inizia', label: 'gratis' },
       { value: 'Android', label: 'in beta chiusa' },
     ],
-    featuresEyebrow: 'Cosa fa',
     featuresTitle: 'Un guardaroba che ragiona con te.',
     featuresIntro:
       'Fotografa ogni capo una volta. Outfittami ordina il tuo guardaroba e crea outfit con quello che hai già.',

@@ -13,7 +13,6 @@ const t = homeCopy[locale];
 <header class="hv">
   <div class="wrap hv-grid">
     <div class="hv-copy">
-      <span class="eyebrow">{t.eyebrow}</span>
       <h1>
         {t.title} <em>{t.titleEm}</em>
       </h1>
@@ -32,7 +31,7 @@ const t = homeCopy[locale];
         {
           t.stats.map((s) => (
             <li>
-              <strong>{s.value}</strong> {s.label}
+              <strong>{s.value}</strong>{s.label && ` ${s.label}`}
             </li>
           ))
         }
@@ -63,7 +62,7 @@ const t = homeCopy[locale];
     line-height: 0.95;
     font-weight: 500;
     letter-spacing: -0.015em;
-    margin: 20px 0 24px;
+    margin: 0 0 24px;
     color: var(--text);
   }
   .hv h1 em {
@@ -91,6 +90,7 @@ const t = homeCopy[locale];
     padding: 0;
     display: flex;
     flex-wrap: wrap;
+    column-gap: 18px;
     row-gap: 7px;
     color: var(--faint);
     font-size: 13px;
@@ -98,11 +98,6 @@ const t = homeCopy[locale];
   }
   .hv-facts li {
     white-space: nowrap;
-  }
-  .hv-facts li:not(:last-child)::after {
-    content: '·';
-    margin: 0 10px;
-    color: #4a4a4a;
   }
   .hv-facts strong {
     color: var(--text);
@@ -139,10 +134,8 @@ const t = homeCopy[locale];
   @media (max-width: 430px) {
     .hv-facts {
       font-size: 12.5px;
+      column-gap: 14px;
       row-gap: 6px;
-    }
-    .hv-facts li:not(:last-child)::after {
-      margin: 0 7px;
     }
   }
 </style>

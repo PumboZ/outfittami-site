@@ -69,7 +69,7 @@ export const home = {
         n: '02',
         icon: 'sparkle',
         title: 'Outfits on demand',
-        body: 'Get full looks generated from pieces you already love — for work, evenings, or a slow Sunday.',
+        body: 'Get full looks generated from pieces you already love: for work, evenings, or a slow Sunday.',
       },
       {
         n: '03',

@@ -30,7 +30,10 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
+a, button { touch-action: manipulation; }
 img { max-width: 100%; display: block; }
+h1, h2, h3 { text-wrap: balance; }
+p { text-wrap: pretty; }
 
 :focus-visible { outline: 2px solid var(--purple-light); outline-offset: 3px; }
 
@@ -86,7 +89,7 @@ img { max-width: 100%; display: block; }
   padding: 11px 20px;
   font-size: 14px;
   font-weight: 600;
-  transition: 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
   border: 1px solid transparent;
 }
 .btn-primary { background: var(--purple); color: #fff; box-shadow: 0 8px 30px rgba(123, 76, 161, 0.35); }
@@ -247,7 +250,7 @@ img { max-width: 100%; display: block; }
 .section-head h2 { font-family: var(--serif); font-size: 46px; font-weight: 600; line-height: 1.05; max-width: 520px; }
 .section-head p { color: var(--muted); max-width: 340px; font-size: 15px; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; }
-.card { background: var(--surface); padding: 38px 32px; min-height: 250px; transition: 0.25s; position: relative; }
+.card { background: var(--surface); padding: 38px 32px; min-height: 250px; transition: background-color 0.25s; position: relative; }
 .card:hover { background: var(--surface2); }
 .card .num { font-family: var(--serif); font-size: 13px; color: var(--purple-light); letter-spacing: 0.1em; }
 .card h3 { font-family: var(--serif); font-size: 25px; font-weight: 600; margin: 22px 0 12px; }
@@ -344,4 +347,10 @@ img { max-width: 100%; display: block; }
   .wrap { padding: 0 20px; }
   .hero h1 { font-size: 46px; }
   .foot { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .card { transition: none; }
+  .btn-primary:hover { transform: none; }
 }

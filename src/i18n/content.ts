@@ -16,8 +16,13 @@ export const meta = {
 };
 
 export const nav = {
-  en: { features: 'Features', privacy: 'Privacy', terms: 'Terms', get: 'Get the beta', switch: 'Italiano', switchLabel: 'Passa all’italiano' },
-  it: { features: 'Funzioni', privacy: 'Privacy', terms: 'Termini', get: 'Prova la beta', switch: 'English', switchLabel: 'Switch to English' },
+  en: { features: 'Features', privacy: 'Privacy', terms: 'Terms', get: 'Get the beta', switch: 'Italiano', switchLabel: 'Switch to Italian' },
+  it: { features: 'Funzioni', privacy: 'Privacy', terms: 'Termini', get: 'Prova la beta', switch: 'English', switchLabel: 'Passa all’italiano' },
+};
+
+export const a11y = {
+  en: { skipToContent: 'Skip to content' },
+  it: { skipToContent: 'Vai al contenuto' },
 };
 
 export const footer = {

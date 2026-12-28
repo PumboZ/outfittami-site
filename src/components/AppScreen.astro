@@ -38,6 +38,11 @@ const looks = looksFor(locale);
         <div class="as-app-body">
           <div class="as-app-header">
             <h3 class="as-app-title">{t.closet.title}</h3>
+            <span class="as-menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </span>
           </div>
 
           <div class="as-pills">
@@ -93,6 +98,11 @@ const looks = looksFor(locale);
         <div class="as-app-body">
           <div class="as-app-header">
             <h3 class="as-app-title">{t.outfits.title}</h3>
+            <span class="as-menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </span>
           </div>
 
           <div class="as-today-head">
@@ -214,9 +224,23 @@ const looks = looksFor(locale);
 
   .as-app-header {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     margin-top: 5px;
+  }
+  .as-menu {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface2);
+    color: #f2f2f2;
+  }
+  .as-menu svg {
+    width: 15px;
+    height: 15px;
   }
   .as-app-title {
     font-size: 20px;
@@ -276,14 +300,17 @@ const looks = looksFor(locale);
     gap: 7px;
   }
   .as-photo {
+    position: relative;
     aspect-ratio: 2 / 3;
     border-radius: 12px;
     overflow: hidden;
-    background: #e7e2da;
+    background: #161616;
   }
   .as-photo img {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
     display: block;
     object-fit: cover;
   }
@@ -365,11 +392,13 @@ const looks = looksFor(locale);
   .as-look-tile {
     position: relative;
     overflow: hidden;
-    background: #ded9d2;
+    background: #161616;
   }
   .as-look-tile img {
-    width: 100%;
-    height: 100%;
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
     display: block;
     object-fit: cover;
   }

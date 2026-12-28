@@ -1,15 +1,24 @@
+import type { ImageMetadata } from 'astro';
 import type { Locale } from './content';
+import brownLoafers from '../assets/hero/brown-loafers.webp';
+import indigoJeans from '../assets/hero/indigo-jeans.webp';
+import oatmealCardigan from '../assets/hero/oatmeal-cardigan.webp';
+import rustSweater from '../assets/hero/rust-sweater.webp';
+import sageSweatshirt from '../assets/hero/sage-sweatshirt.webp';
+import stoneChinos from '../assets/hero/stone-chinos.webp';
+import washedJeans from '../assets/hero/washed-jeans.webp';
+import whiteSneakers from '../assets/hero/white-sneakers.webp';
 
 export const photos = {
-  oatmealCardigan: '/assets/hero/oatmeal-cardigan.webp',
-  sageSweatshirt: '/assets/hero/sage-sweatshirt.webp',
-  rustSweater: '/assets/hero/rust-sweater.webp',
-  indigoJeans: '/assets/hero/indigo-jeans.webp',
-  washedJeans: '/assets/hero/washed-jeans.webp',
-  stoneChinos: '/assets/hero/stone-chinos.webp',
-  whiteSneakers: '/assets/hero/white-sneakers.webp',
-  brownLoafers: '/assets/hero/brown-loafers.webp',
-};
+  oatmealCardigan,
+  sageSweatshirt,
+  rustSweater,
+  indigoJeans,
+  washedJeans,
+  stoneChinos,
+  whiteSneakers,
+  brownLoafers,
+} satisfies Record<string, ImageMetadata>;
 
 const closetRows = [
   { count: 4, photos: [photos.oatmealCardigan, photos.sageSweatshirt, photos.rustSweater] },

@@ -45,8 +45,7 @@ const { locale = 'en' } = Astro.props;
     left: 0;
     width: 550px;
     height: 663px;
-    transform: scale(var(--k));
-    transform-origin: top left;
+    zoom: var(--k);
   }
 
   .hm-glow {
@@ -89,8 +88,7 @@ const { locale = 'en' } = Astro.props;
     box-shadow:
       0 38px 86px rgba(0, 0, 0, 0.72),
       inset 0 0 0 7px #050505;
-    transform: scale(var(--ps));
-    transform-origin: top left;
+    zoom: var(--ps);
   }
 
   .hm-screen {

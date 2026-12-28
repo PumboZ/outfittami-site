@@ -2,7 +2,7 @@
 
 The homepage hero mockups use real stock photos from
 [Pexels](https://www.pexels.com/license/) (free to use, no attribution required).
-Each image was cropped/resized to 665×846 WebP for the in-app tiles.
+Each image was cropped/resized to 665×846 WebP and lives in `src/assets/hero/`. Astro generates the smaller responsive WebP variants used by the hero mockup at build time.
 
 | Asset | Source |
 | --- | --- |

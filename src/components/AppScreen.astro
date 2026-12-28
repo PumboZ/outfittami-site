@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { Locale } from '../i18n/content';
 import { appUi, closetRowsFor, looksFor } from '../i18n/appUi';
 
@@ -54,7 +55,17 @@ const looks = looksFor(locale);
                 <div class="as-photos">
                   {row.photos.map((photo) => (
                     <div class="as-photo">
-                      <img src={photo} alt="" width="665" height="846" loading="eager" decoding="async" />
+                      <Image
+                        src={photo}
+                        alt=""
+                        width={86}
+                        widths={[86, 172, 258]}
+                        sizes="86px"
+                        format="webp"
+                        quality={85}
+                        loading="eager"
+                        decoding="async"
+                      />
                     </div>
                   ))}
                 </div>
@@ -92,14 +103,44 @@ const looks = looksFor(locale);
             {looks.map((look) => (
               <article class="as-look">
                 <div class="as-look-tile as-look-large">
-                  <img src={look.large} alt="" width="665" height="846" loading="eager" decoding="async" />
+                  <Image
+                    src={look.large}
+                    alt=""
+                    width={161}
+                    widths={[161, 322, 483]}
+                    sizes="161px"
+                    format="webp"
+                    quality={85}
+                    loading="eager"
+                    decoding="async"
+                  />
                 </div>
                 <div class="as-look-side">
                   <div class="as-look-tile">
-                    <img src={look.top} alt="" width="665" height="846" loading="eager" decoding="async" />
+                    <Image
+                      src={look.top}
+                      alt=""
+                      width={109}
+                      widths={[109, 218, 327]}
+                      sizes="109px"
+                      format="webp"
+                      quality={85}
+                      loading="eager"
+                      decoding="async"
+                    />
                   </div>
                   <div class="as-look-tile">
-                    <img src={look.bottom} alt="" width="665" height="846" loading="eager" decoding="async" />
+                    <Image
+                      src={look.bottom}
+                      alt=""
+                      width={109}
+                      widths={[109, 218, 327]}
+                      sizes="109px"
+                      format="webp"
+                      quality={85}
+                      loading="eager"
+                      decoding="async"
+                    />
                   </div>
                 </div>
                 <div class="as-look-shade" />
